@@ -89,7 +89,7 @@ function home() {
       el("i", { textContent: got ? "🎀" : t.icon }), el("b", { textContent: t.name }), el("span", { textContent: t.about }),
       el("span", { textContent: `Lesson ${read}/${t.lesson.length} · MCQ ${mastered(t)}/${t.quiz.length}` }));
   });
-  const soon = SOON.map(([name, icon]) => el("div", { className: "subject soon" },
+  const soon = SOON.filter(([n]) => !TOPICS.some(t => t.name === n)).map(([name, icon]) => el("div", { className: "subject soon" },
     el("i", { textContent: icon }), el("b", { textContent: name }), el("span", { textContent: "coming soon" })));
   return [h2("What will you study today?"), el("div", { className: "subjects" }, ready, soon)];
 }
