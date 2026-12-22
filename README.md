@@ -4,3 +4,5 @@ Interview preparation website: lessons, MCQs, written questions, revision and mo
 
 Built with HTML, CSS and JavaScript. No build step: open `index.html`.
 Progress is saved in the browser (localStorage).
+
+The Projects page reads a public GitHub repo and builds interview questions from its code.

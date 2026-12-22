@@ -142,29 +142,6 @@ function practiceFor(t) {
   return [h2("MCQ practice"), mcq, h2("Explain in your own words"), ...written];
 }
 
-function projects() {
-  const about = () => `Project: ${S.project.name || "(no name)"}\nAbout it: ${S.project.about || "(not written)"}\n`;
-  const field = (key, tag, props) => {
-    const f = el(tag, { ...props, value: S.project[key] || "" });
-    f.setAttribute("aria-label", props.placeholder);
-    f.oninput = () => { S.project[key] = f.value; save(); };
-    return f;
-  };
-  const copy = btn("Copy my project details", async () => {
-    if (!S.project.name || !S.project.about) { copy.textContent = "Fill both boxes first"; return; }
-    try {
-      await navigator.clipboard.writeText(`${about()}Ask me the interview questions a company may ask about it.`);
-      copy.textContent = "Copied";
-    } catch { copy.textContent = "Copy blocked, select the text instead"; }
-  }, "main");
-  return [h2("Your project"),
-    card(field("name", "input", { type: "text", placeholder: "Project name" }),
-      field("about", "textarea", { rows: 3, placeholder: "What it does and what you built it with" }),
-      el("div", { className: "row" }, copy)),
-    h2("Questions asked about any project"),
-    PROJECT_QUESTIONS.map((q, i) => sayCard(`project-${i}`, q, about()))];
-}
-
 function revision() {
   const wrong = TOPICS.flatMap(questions).filter(q => S.wrong[q.id]);
   if (!wrong.length) return [h2("Revision"),
@@ -182,7 +159,7 @@ function mock() {
   const pick = (items, n, prefix) => items.map((q, i) => ({ q, id: `${prefix}-${i}` })).sort(() => Math.random() - .5).slice(0, n);
   const start = () => {
     const set = [{ q: HR[0], id: "hr-0" }, ...pick(TOPICS.flatMap(t => t.written), 2, "mock-tech"),
-      ...pick(PROJECT_QUESTIONS, 2, "project"), ...pick(HR.slice(1), 1, "mock-hr")];
+      ...pick(S.projects?.length ? S.projects.flatMap(p => p.questions) : PROJECT_QUESTIONS, 2, "project"), ...pick(HR.slice(1), 1, "mock-hr")];
     let i = 0;
     const step = () => {
       clearInterval(clock);
@@ -209,7 +186,7 @@ function mock() {
 const PAGES = {
   home: ["index.html", "Home", "Pick a subject and start.", home],
   subject: [null, null, "Read, tick each part, then practise below.", subject],
-  projects: ["projects.html", "Projects", "Practise explaining what you built.", projects],
+  projects: ["projects.html", "Projects", "Paste a GitHub link and practise the questions.", projects],
   revision: ["revision.html", "Revision", "Redo only the questions you got wrong.", revision],
   mock: ["mock.html", "Mock interview", "A practice interview with a timer.", mock]
 };
