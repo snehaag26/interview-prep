@@ -102,8 +102,6 @@ const TOPICS = [
 }
 ];
 
-// Subjects to be added one by one.
-const SOON = [["CSS", "🎨"], ["JavaScript", "✨"], ["React", "🫧"], ["Backend", "🧁"], ["SQL", "🍓"], ["DSA", "🧩"]];
 const PASS = 0.8; // share of MCQs to get right for a stamp
 
 const HR = [
