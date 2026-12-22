@@ -67,3 +67,14 @@ details[open] summary{margin-bottom:10px}
 .done{display:flex;gap:10px;margin-top:12px;cursor:pointer;font-weight:600}
 .tip{background:var(--lav);border-radius:14px;padding:10px 14px}
 .inner h3{display:none}
+.topic{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:10px}
+.topic:hover{background:var(--blush)}
+.topic span{font-size:.85rem;color:var(--soft-ink)}
+.preview{width:100%;height:190px;background:#fff;border:1px dashed var(--line);border-radius:14px;margin-top:12px}
+.bar{height:10px;background:var(--blush);border-radius:9px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--berry)}
+table{width:100%;border-collapse:collapse}
+td{padding:5px 6px;border-bottom:1px dashed var(--line);vertical-align:top}
+.pass{color:var(--good)}.fail{color:var(--berry)}
+.earlier{margin-top:30px}
+.earlier>summary{text-align:center;margin-bottom:14px}
