@@ -186,6 +186,7 @@ function mock() {
 const PAGES = {
   home: ["index.html", "Home", "Pick a subject and start.", home],
   subject: [null, null, "Read, tick each part, then practise below.", subject],
+  asked: ["asked.html", "Most asked", "Questions that come up again and again.", mostAsked],
   projects: ["projects.html", "Projects", "Paste a GitHub link and practise the questions.", projects],
   revision: ["revision.html", "Revision", "Redo only the questions you got wrong.", revision],
   mock: ["mock.html", "Mock interview", "A practice interview with a timer.", mock]
