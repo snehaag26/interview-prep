@@ -53,6 +53,7 @@ TOPICS.push({
     { q: "Authentication vs authorization?", points: ["Definitions", "401 vs 403"] },
     { q: "How do you secure an API?", points: ["Validation", "Auth", "HTTPS", "Rate limit", "Secrets"] },
     { q: "Embedding vs referencing in MongoDB?", points: ["When each fits", "An example"] },
-    { q: "Your API is slow. What do you check?", points: ["Logs and timing", "Queries and indexes", "Pagination", "Caching"] }
+    { q: "Your API is slow. What do you check?", points: ["Logs and timing", "Queries and indexes", "Pagination", "Caching"] },
+    { q: 'What is Node.js and why is it non-blocking?', points: ["Runtime", "One main thread", "Event loop", "Heavy work blocks"] }
   ]
 });

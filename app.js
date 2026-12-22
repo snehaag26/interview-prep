@@ -23,7 +23,7 @@ const list = items => el("ul", {}, items.map(t => el("li", { textContent: t })))
 // Earlier question pool of a subject, without the ones now inside a level topic.
 const questions = t => t.quiz.map(([q, options, why], i) => ({ id: `${t.id}-${i}`, q, options, why, wrong: WRONG_NOTES[`${t.id}-${i}`] }))
   .filter(q => !movedQuiz(t.id).has(q.id));
-const allQuestions = () => TOPICS.flatMap(t => [...levelsFor(t.id).flatMap(l => l.topics).flatMap(topicQuestions), ...questions(t)]);
+const allQuestions = () => TOPICS.flatMap(t => topicsOf(t).flatMap(x => x.mcqs));
 const mastered = t => questions(t).filter(q => S.ok[q.id]).length;
 const goal = t => Math.ceil(questions(t).length * PASS);
 // Multiple choice. Right or wrong shows as soon as an option is picked.
@@ -82,90 +82,14 @@ function sayCard(id, item, context = "") {
 }
 
 function home() {
-  const ready = TOPICS.map(t => {
-    const read = t.lesson.filter((_, i) => S.read[`${t.id}-${i}`]).length;
-    const got = mastered(t) >= goal(t);
-    const sum = levelsFor(t.id).length ? subjectSummary(t.id) : null;
+  const cards = TOPICS.map(t => {
+    const topics = topicsOf(t), mcqs = topics.flatMap(x => x.mcqs);
+    const done = mcqs.length && mcqs.every(q => S.ok[q.id]);
     return el("a", { className: "subject", href: `subject.html?s=${t.id}` },
-      el("i", { textContent: got ? "🎀" : t.icon }), el("b", { textContent: t.name }), el("span", { textContent: t.about }),
-      el("span", { textContent: sum ? `Topics ${sum.done}/${sum.total} · mastery ${sum.mastery}%` : `Lesson ${read}/${t.lesson.length} · MCQ ${mastered(t)}/${questions(t).length}` }));
+      el("i", { textContent: done ? "🎀" : t.icon }), el("b", { textContent: t.name }), el("span", { textContent: t.about }),
+      el("span", { textContent: `${topics.length} topics · MCQ ${score(mcqs)}` }));
   });
-  return [h2("What will you study today?"), el("div", { className: "subjects" }, ready)];
-}
-
-// One tick box that remembers it was done and folds the card away.
-function foldable(store, id, title, label, body, onChange) {
-  const d = el("details", { className: "card", open: !store[id] });
-  const sum = el("summary", {});
-  const paint = () => sum.textContent = (store[id] ? "✓ " : "") + title;
-  const box = el("input", { type: "checkbox", checked: !!store[id] });
-  box.onchange = () => { store[id] = box.checked; save(); paint(); if (box.checked) d.open = false; onChange?.(); };
-  paint();
-  d.append(sum, ...body, el("label", { className: "done" }, box, label));
-  return d;
-}
-
-function subject() {
-  const params = new URLSearchParams(location.search);
-  const t = TOPICS.find(x => x.id === params.get("s")) || TOPICS[0];
-  const levels = levelsFor(t.id);
-  if (!levels.length) return earlier(t);
-  for (const level of levels) {
-    const topic = level.topics.find(x => x.id === params.get("t"));
-    if (topic) return topicPage(t, level, topic);
-  }
-  const old = el("details", { className: "earlier" }, el("summary", { textContent: "Earlier notes and practice (topics not yet moved into levels)" }), ...earlier(t).flat(2).slice(1));
-  return [levelsPage(t), old];
-}
-
-function earlier(t) {
-  // Lesson parts already replaced by level topics. Indexes stay the same, so ticks are kept.
-  const hidden = levelsFor(t.id).length ? { html: [0, 1, 2] }[t.id] || [] : [];
-  const shown = t.lesson.map((p, i) => ({ p, i })).filter(x => !hidden.includes(x.i));
-  const practice = el("div");
-  const progress = el("p", { className: "note center" });
-  let unlocked;
-  const update = () => {
-    const read = shown.filter(x => S.read[`${t.id}-${x.i}`]).length;
-    progress.textContent = `Lesson: ${read} of ${shown.length} parts done. Finished parts stay folded.`;
-    const open = read === shown.length;
-    if (open === unlocked) return;
-    unlocked = open;
-    practice.replaceChildren(...(open ? practiceFor(t) : [h2("🔒 Practice"),
-      card(el("p", { className: "center", textContent: `Tick all ${shown.length} lesson parts to open ${questions(t).length} MCQs and the written questions.` }))]));
-  };
-  const parts = shown.map(({ p, i }, n) => foldable(S.read, `${t.id}-${i}`, `${n + 1}. ${p.title}`, "I understood this",
-    [el("p", { textContent: p.text }), list(p.points), el("pre", { textContent: p.code }),
-     el("p", { className: "tip", textContent: "Interview tip: " + p.tip })], update));
-  update();
-  return [h2(`${t.icon} ${t.name}`), progress, parts, practice];
-}
-
-function practiceFor(t) {
-  const mcq = el("div");
-  const draw = () => {
-    const left = questions(t).filter(q => !S.ok[q.id]);
-    const status = el("p", { className: "note center",
-      textContent: `${mastered(t)} of ${questions(t).length} correct so far. ${goal(t)} earns the stamp. Correct ones do not come again.` });
-    if (!left.length) return mcq.replaceChildren(status, card(el("p", { className: "center", textContent: "All MCQs done 🎀" })));
-    mcq.onchange = () => status.textContent = `${mastered(t)} of ${questions(t).length} correct so far. ${goal(t)} earns the stamp.`;
-    mcq.replaceChildren(status, quiz(left, () => {
-      const ok = mastered(t) >= goal(t);
-      status.textContent = `${mastered(t)} of ${questions(t).length} correct so far.`;
-      return { ok, text: ok ? `Stamp earned ${t.icon}` : "Read the explanations. Only the missed ones will come back.",
-        extra: btn("Next round", () => { draw(); mcq.scrollIntoView(); }) };
-    }));
-  };
-  draw();
-  const written = t.written.map((q, i) => {
-    if (movedWritten(t.id).has(i)) return null;
-    const id = `${t.id}-w${i}`;
-    const answer = sayCard(id, q);
-    answer.classList.replace("card", "inner");
-    answer.querySelector("h3").remove();
-    return foldable(S.spoken, id, q.q, "I can answer this confidently", [answer]);
-  });
-  return [h2("MCQ practice"), mcq, h2("Explain in your own words"), ...written];
+  return [h2("What will you revise today?"), el("div", { className: "subjects" }, cards)];
 }
 
 function revision() {
@@ -211,8 +135,9 @@ function mock() {
 // key: [file, nav label, what to do on this page, page content]
 const PAGES = {
   home: ["index.html", "Home", "Pick a subject and start.", home],
-  subject: [null, null, "Read, tick each part, then practise below.", subject],
+  subject: [null, null, "Pick a topic, revise, then answer.", subject],
   asked: ["asked.html", "Most asked", "Questions that come up again and again.", mostAsked],
+  job: ["job.html", "Job description", "Paste a job description and train for it.", jobPage],
   projects: ["projects.html", "Projects", "Paste a GitHub link and practise the questions.", projects],
   revision: ["revision.html", "Revision", "Redo only the questions you got wrong.", revision],
   mock: ["mock.html", "Mock interview", "A practice interview with a timer.", mock]

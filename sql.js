@@ -53,6 +53,8 @@ TOPICS.push({
     { q: "Top 3 products per category.", points: ["Window function", "PARTITION BY", "Filter in outer query"] },
     { q: "RANK vs DENSE_RANK vs ROW_NUMBER?", points: ["Ties", "Gaps"] },
     { q: "What is normalisation?", points: ["Less repetition", "Separate related tables"] },
-    { q: "Sales dropped last month. How do you investigate with SQL?", points: ["Check data", "Group by month, region, product", "Compare with LAG"] }
+    { q: "Sales dropped last month. How do you investigate with SQL?", points: ["Check data", "Group by month, region, product", "Compare with LAG"] },
+    { q: 'Primary key vs foreign key?', points: ["Unique row identity", "Link to another table", "An example"] },
+    { q: 'How does SQL treat NULL?', points: ["Unknown value", "IS NULL", "COALESCE", "Aggregates skip it"] }
   ]
 });

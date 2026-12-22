@@ -64,27 +64,6 @@ function subjectSummary(id) {
   };
 }
 
-function levelsPage(subject) {
-  const s = subjectSummary(subject.id);
-  const bar = el("i"); bar.style.width = s.mastery + "%";
-  const rows = [["Topics completed", `${s.done} of ${s.total}`], ["Topics remaining", s.total - s.done], ["Lessons studied", s.lessons],
-    ["Questions attempted", s.attempted], ["Accuracy", s.accuracy], ["Weak topics", s.weak.join(", ") || "none"],
-    ["Revision due", s.due.join(", ") || "none"], ["Overall mastery", s.mastery + "%"]];
-  return [
-    h2(`${subject.icon} ${subject.name}`),
-    card(el("table", {}, rows.map(([k, v]) => el("tr", {}, el("td", { textContent: k }), el("td", { textContent: v })))),
-      el("div", { className: "bar" }, bar)),
-    levelsFor(subject.id).map(l => [h2(`Level ${l.level}: ${l.name}`), l.topics.map((t, i) => {
-      const p = topicProgress(t);
-      return el("a", { className: "topic", href: `subject.html?s=${subject.id}&t=${t.id}` },
-        el("b", { textContent: `${i + 1}. ${t.title}` }),
-        el("span", { textContent: `${p.status} · MCQ ${p.mastered}/${p.qs.length}` }));
-    })]),
-    (PLANNED[subject.id] || []).map(([name, topics], i) => [h2(`Level ${i + 2}: ${name}`),
-      card(el("p", { className: "note", textContent: `Being written next: ${topics.join(" · ")}` }))])
-  ];
-}
-
 const preview = code => {
   const f = el("iframe", { className: "preview", title: "Result of the code" });
   f.setAttribute("sandbox", ""); // runs no scripts
@@ -111,67 +90,3 @@ function exerciseCard(id, x) {
 
 const answerBox = (question, answer) => el("details", { className: "card" }, el("summary", { textContent: question }), el("p", { textContent: answer }));
 
-function topicPage(subject, level, t) {
-  const practice = el("div");
-  const open = () => {
-    if (!S.read[t.id]) return practice.replaceChildren(card(el("p", { className: "center", textContent: "Tick 'I studied this lesson' to open the MCQs." })));
-    const status = el("p", { className: "note center", role: "status" });
-    const holder = el("div");
-    const paint = () => {
-      const p = topicProgress(t);
-      status.textContent = `${p.mastered} of ${p.qs.length} correct. ${p.goal} needed to complete. ${p.status}.`;
-    };
-    const draw = all => {
-      const qs = topicQuestions(t);
-      const left = all ? qs : qs.filter(q => !S.ok[q.id]);
-      if (!left.length) holder.replaceChildren(card(el("p", { className: "center", textContent: "All MCQs answered correctly 🎀" }),
-        el("div", { className: "row" }, btn("Revise all again", () => draw(true)))));
-      else holder.replaceChildren(quiz(left, () => {
-        S.revised[t.id] = Date.now();
-        const p = topicProgress(t);
-        return { ok: p.complete, text: p.complete ? "Topic complete 🎀" : "Not yet. The missed ones will come back.", extra: btn("Next round", () => draw(false)) };
-      }));
-      paint();
-    };
-    holder.onchange = paint;
-    draw(topicProgress(t).due);
-    practice.replaceChildren(status, holder);
-  };
-  const box = el("input", { type: "checkbox", checked: !!S.read[t.id] });
-  box.onchange = () => { S.read[t.id] = box.checked; save(); open(); };
-  open();
-
-  const part = (title, ...body) => card(el("h3", { textContent: title }), ...body);
-  const base = subject;
-  const i = level.topics.indexOf(t), following = level.topics[i + 1];
-  return [
-    el("p", { className: "center" }, el("a", { href: `subject.html?s=${subject.id}`, textContent: `← ${subject.name} topics` })),
-    h2(t.title),
-    part("Simple explanation", t.simple.map(x => el("p", { textContent: x }))),
-    part("Why it exists", el("p", { textContent: t.why })),
-    part("Real-world analogy", el("p", { textContent: t.analogy })),
-    part("Syntax", el("pre", { textContent: t.syntax })),
-    part("Examples", t.examples.map(([name, code, note]) => [el("h3", { textContent: name }), el("pre", { textContent: code }), el("p", { textContent: note })]).flat()),
-    part("Common mistakes", list(t.mistakes)),
-    part("Real interview scenario", el("p", { textContent: t.scenario[0] }),
-      el("details", {}, el("summary", { textContent: "How to answer" }), el("p", { textContent: t.scenario[1] }))),
-    part("Quick revision", list(t.summary)),
-    card(el("label", { className: "done" }, box, "I studied this lesson")),
-    h2("MCQs"), practice,
-    h2("What will you see?"),
-    t.outputs.map(([q, code, answer]) => {
-      const reveal = el("div", { hidden: true }, preview(code), el("p", { textContent: answer }));
-      return card(el("p", { textContent: q }), el("pre", { textContent: code }),
-        el("div", { className: "row" }, btn("Show output", () => reveal.hidden = !reveal.hidden)), reveal);
-    }),
-    h2("Coding exercise"), exerciseCard(`${t.id}.code`, t.exercise),
-    h2("Interview questions (★ asked often)"),
-    Object.entries(t.qa).map(([levelName, items]) => [el("p", { className: "note center", textContent: levelName }), items.map(([q, a]) => answerBox(q, a))]),
-    (t.oldWritten || []).map(n => {
-      const item = TOPICS.find(x => x.id === base.id).written[n];
-      return sayCard(`${base.id}-w${n}`, item);
-    }),
-    following ? next(`Next topic: ${following.title}`, `subject.html?s=${subject.id}&t=${following.id}`)
-      : next(`Back to ${subject.name}`, `subject.html?s=${subject.id}`)
-  ];
-}

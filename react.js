@@ -53,6 +53,8 @@ TOPICS.push({
     { q: "CSR vs SSR vs SSG?", points: ["Where and when", "One use of each"] },
     { q: "What is prop drilling and how do you avoid it?", points: ["Meaning", "Context or composition"] },
     { q: "How do you fetch data and handle errors?", points: ["Loading state", "res.ok", "Error message", "Cleanup"] },
-    { q: "What is a custom hook?", points: ["use prefix", "Reused logic", "An example"] }
+    { q: "What is a custom hook?", points: ["use prefix", "Reused logic", "An example"] },
+    { q: 'What is a component and what is JSX?', points: ["Reusable function", "Returns UI", "JSX rules"] },
+    { q: 'Controlled vs uncontrolled inputs?', points: ["Value from state", "Ref reads the DOM", "When to use each"] }
   ]
 });

@@ -24,14 +24,14 @@ const TOPICS = [
       points: ["header: introduction of a page or section.", "nav: main navigation links.", "main: the unique content, one visible main per page.", "article: content that makes sense on its own, like a blog post.", "section: a themed group, usually with a heading.", "aside: related side content. footer: closing information."],
       code: `<header><nav>...</nav></header>\n<main>\n  <article>\n    <h1>My Amazon analysis</h1>\n    <section><h2>Findings</h2></section>\n  </article>\n</main>\n<footer>...</footer>`,
       tip: "Give three benefits: accessibility, SEO and easier maintenance." },
-    { title: "Block, inline, id, class and data attributes",
+    { title: "id, class and data attributes",
       text: "These basics decide how elements sit and how you select them.",
       points: ["Block elements start on a new line and take the available width: div, p, h1, ul.", "Inline elements flow inside text: span, a, strong, em.", "div is a generic block box; span is a generic inline box.", "id must be unique; class can be reused on many elements.", "data-* attributes store custom values that JavaScript reads with element.dataset."],
       code: `<button class="btn" id="save" data-user-id="42">Save</button>\n<!-- in JavaScript: button.dataset.userId  →  "42" -->`,
       tip: "data-user-id becomes dataset.userId: dashes turn into camelCase." },
     { title: "Images and media",
       text: "Images need a description and a size.",
-      points: ["alt describes the image for screen readers and shows if it fails to load.", "Use alt=\"\" for decoration so screen readers skip it.", "width and height reserve space and stop the page from jumping.", "loading=\"lazy\" delays off-screen images.", "srcset or picture serve different sizes or formats.", "video and audio have a controls attribute. SVG stays sharp at any size; canvas is drawn with JavaScript."],
+      points: ["alt describes the image for screen readers and shows if it fails to load.", "Use alt=\"\" for decoration so screen readers skip it.", "width and height reserve space and stop the page from jumping.", "loading=\"lazy\" delays off-screen images.", "srcset or picture serve different sizes or formats.", "video and audio have a controls attribute. SVG stays sharp at any size; canvas is drawn with JavaScript.", "iframe embeds another page, such as a map. Give it a title; sandbox limits what it can do."],
       code: `<img src="chart.png" alt="Sales by month, highest in October"\n     width="600" height="400" loading="lazy">`,
       tip: "Write alt as what the image tells the user, not 'image of chart'." },
     { title: "Forms",
@@ -97,7 +97,9 @@ const TOPICS = [
     { q: "What is the difference between defer and async?", points: ["Both download alongside parsing", "When each runs", "Order", "Which to use for your app code"] },
     { q: "localStorage vs sessionStorage vs cookies?", points: ["Lifetime", "Size", "Sent to server or not", "Security caution"] },
     { q: "How would you make a sign-up form accessible?", points: ["Labels", "Right input types", "Keyboard use", "Errors explained in text"] },
-    { q: "A page loads slowly. What would you check in the HTML?", points: ["Large images and lazy loading", "Blocking scripts, use defer", "Too many elements or files", "Measure with browser tools"] }
+    { q: "A page loads slowly. What would you check in the HTML?", points: ["Large images and lazy loading", "Blocking scripts, use defer", "Too many elements or files", "Measure with browser tools"] },
+    { q: 'How do you use images and media well on a page?', points: ["Meaningful alt", "Width and height", "Lazy loading", "Right format"] },
+    { q: 'Which input types and validation would you use in a sign-up form?', points: ["email, password, tel", "required, minlength, pattern", "Server validation too"] }
   ]
 }
 ];

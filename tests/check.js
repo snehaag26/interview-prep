@@ -17,5 +17,12 @@ for (const l of LEVELS) for (const t of l.topics) {
   for (const i of t.oldQuiz || []) if (WRONG_NOTES[`${l.subject}-${i}`]?.length !== 3) errors.push(`Missing wrong notes for ${l.subject}-${i}`);
   console.log(t.id, "MCQs:", t.quiz.length + (t.oldQuiz || []).length);
 }
+const MAP = new Function(read("topics.js").split("function topicsOf")[0] + "return MAP;")();
+for (const s of TOPICS) {
+  const lv = LEVELS.filter(l => l.subject === s.id).flatMap(l => l.topics);
+  const q = [...MAP[s.id].flatMap(r => r[1]), ...lv.flatMap(x => x.oldQuiz || [])], w = [...MAP[s.id].flatMap(r => r[2]), ...lv.flatMap(x => x.oldWritten || [])];
+  for (const [list, all, name] of [[q, s.quiz, "MCQ"], [w, s.written, "written"]])
+    all.forEach((_, i) => { const n = list.filter(x => x === i).length; if (n !== 1) errors.push(`${s.id} ${name} ${i} is in ${n} topics`); });
+}
 console.log(errors.length ? errors.join("\n") : "All checks passed");
 process.exit(errors.length ? 1 : 0);

@@ -50,6 +50,7 @@ TOPICS.push({
     { q: "Check valid brackets.", points: ["Stack", "Empty at end"] },
     { q: "Check whether two words are anagrams.", points: ["Count letters", "Length check"] },
     { q: "Explain binary search.", points: ["Sorted", "Middle", "Halve", "Stop condition"] },
-    { q: "Stack vs queue, with real uses?", points: ["Order", "Examples"] }
+    { q: "Stack vs queue, with real uses?", points: ["Order", "Examples"] },
+    { q: 'What is Big O and why does it matter?', points: ["Growth with input", "O(1), O(n), O(n²)", "Time and space"] }
   ]
 });

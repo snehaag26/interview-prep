@@ -56,6 +56,7 @@ TOPICS.push({
     { q: "How do you make a page responsive?", points: ["Viewport tag", "Fluid sizes", "Flex or grid", "Media queries"] },
     { q: "How do you centre an element both ways?", points: ["Flex method", "Grid method"] },
     { q: "em vs rem?", points: ["What each is relative to", "Compounding with em"] },
-    { q: "A style is not applying. How do you debug it?", points: ["Inspect in dev tools", "Check selector and specificity", "Check the file loaded and syntax"] }
+    { q: "A style is not applying. How do you debug it?", points: ["Inspect in dev tools", "Check selector and specificity", "Check the file loaded and syntax"] },
+    { q: 'Pseudo-class vs pseudo-element?', points: ["State vs part", ":hover and ::before", "An example of each"] }
   ]
 });

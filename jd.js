@@ -1,0 +1,70 @@
+// Job description page: finds the skills named in a pasted description and builds a revision plan.
+// Works offline by matching words; it does not understand sentences.
+
+// [subject id, topic number or null for the whole subject, words to look for]
+const SKILLS = [
+  ["html", null, /\bhtml5?\b/i], ["css", null, /\bcss3?\b|tailwind|sass|bootstrap/i],
+  ["js", null, /javascript|\bes6\b|typescript/i], ["react", null, /\breact(\.?js)?\b|next\.?js|redux/i],
+  ["backend", null, /node\.?js|\bnode\b|express|back[- ]?end|full[- ]?stack|mongo/i],
+  ["sql", null, /\bsql\b|mysql|postgres|data analy|database/i], ["dsa", null, /data structures|algorithms|\bdsa\b|problem[- ]solving/i],
+  ["html", 4, /semantic|\bseo\b/i], ["html", 7, /\bforms?\b|validation/i], ["html", 10, /accessib|wcag|aria\b/i],
+  ["css", 6, /responsive|mobile[- ]first|cross[- ]device/i], ["css", 4, /flexbox/i], ["css", 5, /\bgrid\b/i],
+  ["js", 5, /\bdom\b/i], ["js", 6, /\bapis?\b|async|promise/i],
+  ["react", 4, /hooks|api integration/i], ["react", 5, /state management|redux|context/i], ["react", 6, /next\.?js|server[- ]side|\bssr\b/i],
+  ["backend", 3, /\brest(ful)?\b/i], ["backend", 4, /auth|jwt|security/i], ["backend", 5, /mongo|mongoose|nosql/i], ["backend", 6, /\bgit\b|deploy|testing|ci\/cd/i],
+  ["sql", 3, /\bjoins?\b|relational/i], ["sql", 2, /report|dashboard|aggregat|data analy|insight/i], ["sql", 5, /window function|advanced sql/i]
+];
+
+// Skills this site has no lessons for.
+const NOT_COVERED = ["Python", "Java", "C++", "Excel", "Power BI", "Tableau", "Pandas", "AWS", "Azure", "Docker", "Kubernetes", "Figma", "Angular", "Vue", "Django", "Flask", "Firebase", "GraphQL", "Machine Learning", "PHP"];
+
+function analyseJD(text) {
+  const whole = new Set(), picked = new Map(); // key "subject:topic" -> topic
+  for (const [id, n, re] of SKILLS) if (re.test(text)) {
+    const s = TOPICS.find(x => x.id === id);
+    if (n === null) whole.add(id);
+    else picked.set(`${id}:${n}`, { s, t: topicsOf(s)[n] });
+  }
+  // a named subject with no specific topic gets all its topics
+  for (const id of whole) if (![...picked.keys()].some(k => k.startsWith(id + ":"))) {
+    const s = TOPICS.find(x => x.id === id);
+    topicsOf(s).forEach(t => picked.set(`${id}:${t.n}`, { s, t }));
+  }
+  const missing = NOT_COVERED.filter(w => new RegExp(`(^|[^a-z])${w.replace(/\+/g, "\\+")}($|[^a-z+])`, "i").test(text));
+  return { plan: [...picked.values()], missing };
+}
+
+function jobPage() {
+  const out = el("div");
+  const text = el("textarea", { rows: 9, value: S.jd || "", placeholder: "Paste the full job description here." });
+  text.setAttribute("aria-label", "Job description");
+  text.oninput = () => { S.jd = text.value; save(); };
+
+  const show = () => {
+    if (!text.value.trim()) return out.replaceChildren(el("p", { className: "note center", textContent: "Paste a job description first." }));
+    const { plan, missing } = analyseJD(text.value);
+    const gap = missing.length ? card(el("h3", { textContent: "In this job but not on this site" }), el("p", { textContent: missing.join(", ") + ". Prepare these separately." })) : null;
+    if (!plan.length) return out.replaceChildren(...[card(el("p", { textContent: "No matching skills found. Check that you pasted the requirements part." })), gap].filter(Boolean));
+    const names = [...new Set(plan.map(p => p.s.name))];
+    const mcqs = plan.flatMap(p => p.t.mcqs);
+    const asked = ASKED.filter(a => names.includes(a.name)).flatMap(a => a.qa);
+    const stage = el("div");
+    out.replaceChildren(...[
+      h2("Your plan for this job"),
+      card(el("p", { textContent: `Skills found: ${names.join(", ")}. ${plan.length} topics, ${mcqs.length} MCQs.` })),
+      gap,
+      h2("1. Revise these topics"),
+      ...plan.map(({ s, t }) => el("a", { className: "topic", href: `subject.html?s=${s.id}&t=${t.n}` },
+        el("b", { textContent: `${s.icon} ${t.title}` }), el("span", { textContent: `${s.name} · MCQ ${score(t.mcqs)}` }))),
+      h2("2. MCQ test for this job"),
+      el("div", { className: "row" }, btn("Start test", () => stage.replaceChildren(mcqBlock(mcqs)), "main")), stage,
+      h2("3. Likely questions"),
+      ...asked.map(([q, a]) => answerBox(q, a)),
+      h2("4. About you"),
+      ...HR.map((q, i) => sayCard(`jd-hr-${i}`, q))
+    ].filter(Boolean));
+  };
+
+  if (S.jd) show();
+  return [h2("Train for a job"), card(text, el("div", { className: "row" }, btn("Prepare me for this job", show, "main"))), out];
+}

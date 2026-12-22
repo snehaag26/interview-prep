@@ -60,6 +60,7 @@ TOPICS.push({
     { q: "map vs filter vs reduce?", points: ["What each returns", "An example"] },
     { q: "What is event delegation?", points: ["Bubbling", "One parent listener", "Benefits"] },
     { q: "== vs ===?", points: ["Type conversion", "Which you use"] },
-    { q: "How does this work?", points: ["Method call", "Plain call", "Arrow functions"] }
+    { q: "How does this work?", points: ["Method call", "Plain call", "Arrow functions"] },
+    { q: 'What are optional chaining and ES modules?', points: ["?. stops safely", "import and export", "Why split code"] }
   ]
 });
