@@ -20,47 +20,38 @@ const list = items => el("ul", {}, items.map(t => el("li", { textContent: t })))
 const questions = t => t.quiz.map(([q, options, why], i) => ({ id: `${t.id}-${i}`, q, options, why }));
 const mastered = t => questions(t).filter(q => S.ok[q.id]).length;
 const goal = t => Math.ceil(t.quiz.length * PASS);
-// Multiple choice. Calls onScore(score) and returns the result message to show.
-function quiz(items, onScore) {
+// Multiple choice. Right or wrong shows as soon as an option is picked.
+// Calls onDone(score) once every question is answered.
+function quiz(items, onDone) {
   const box = el("div");
-  const draw = () => {
-    const cards = items.map((item, i) => {
-      const inputs = [...item.options].sort(() => Math.random() - .5).map(o => {
-        const input = el("input", { type: "radio", name: item.id, value: o });
-        return { input, label: el("label", { className: "opt" }, input, el("span", { textContent: o })) };
-      });
-      const explain = el("p", { className: "why", textContent: item.why, hidden: true });
-      const node = card(el("fieldset", {}, el("legend", { textContent: `${i + 1}. ${item.q}` }), inputs.map(x => x.label)), explain);
-      return { item, node, inputs, explain };
+  let answered = 0, score = 0;
+  const result = el("div", { role: "status" });
+  const cards = items.map((item, i) => {
+    const answer = item.options[0];
+    const verdict = el("p", { className: "why", role: "status" });
+    const inputs = [...item.options].sort(() => Math.random() - .5).map(o => {
+      const input = el("input", { type: "radio", name: item.id, value: o });
+      return { input, label: el("label", { className: "opt" }, input, el("span", { textContent: o })) };
     });
-    const message = el("p", { className: "note center", role: "status" });
-    const result = el("div", { role: "status" });
-    const check = btn("Check my answers", () => {
-      const chosen = c => c.inputs.find(o => o.input.checked)?.input.value;
-      const left = cards.filter(c => !chosen(c)).length;
-      if (left) { message.textContent = `${left} question${left > 1 ? "s" : ""} still unanswered.`; return; }
-      let score = 0;
-      for (const c of cards) {
-        const answer = c.item.options[0];
-        for (const { input, label } of c.inputs) {
-          input.disabled = true;
-          if (input.value === answer) label.classList.add("right");
-          else if (input.checked) label.classList.add("wrong");
-        }
-        if (chosen(c) === answer) { score++; delete S.wrong[c.item.id]; S.ok[c.item.id] = true; }
-        else S.wrong[c.item.id] = true;
-        c.explain.hidden = false;
+    for (const picked of inputs) picked.input.onchange = () => {
+      const right = picked.input.value === answer;
+      for (const { input, label } of inputs) {
+        input.disabled = true;
+        if (input.value === answer) label.classList.add("right");
       }
-      const { ok, text, extra } = onScore(score); save();
+      if (right) { score++; delete S.wrong[item.id]; S.ok[item.id] = true; }
+      else { picked.label.classList.add("wrong"); S.wrong[item.id] = true; }
+      save();
+      verdict.textContent = (right ? "✓ Correct. " : "✗ Wrong. The correct answer is marked green. ") + item.why;
+      if (++answered < items.length) return;
+      const { ok, text, extra } = onDone(score);
       result.replaceChildren(el("div", { className: "card result" + (ok ? " passed" : "") },
-        el("b", { textContent: `${score} / ${cards.length}` }), el("p", { textContent: text }),
+        el("b", { textContent: `${score} / ${items.length}` }), el("p", { textContent: text }),
         el("div", { className: "row" }, extra)));
-      message.textContent = ""; check.hidden = true;
-      result.scrollIntoView({ block: "center" });
-    }, "main");
-    box.replaceChildren(...cards.map(c => c.node), message, el("div", { className: "row" }, check), result);
-  };
-  draw();
+    };
+    return card(el("fieldset", {}, el("legend", { textContent: `${i + 1}. ${item.q}` }), inputs.map(x => x.label)), verdict);
+  });
+  box.append(...cards, result);
   return box;
 }
 
@@ -132,6 +123,7 @@ function practiceFor(t) {
     const status = el("p", { className: "note center",
       textContent: `${mastered(t)} of ${t.quiz.length} correct so far. ${goal(t)} earns the stamp. Correct ones do not come again.` });
     if (!left.length) return mcq.replaceChildren(status, card(el("p", { className: "center", textContent: "All MCQs done 🎀" })));
+    mcq.onchange = () => status.textContent = `${mastered(t)} of ${t.quiz.length} correct so far. ${goal(t)} earns the stamp.`;
     mcq.replaceChildren(status, quiz(left, () => {
       const ok = mastered(t) >= goal(t);
       status.textContent = `${mastered(t)} of ${t.quiz.length} correct so far.`;
