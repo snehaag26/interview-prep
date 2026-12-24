@@ -1,8 +1,7 @@
 // Revision view: subject -> list of topics -> notes, MCQs and questions. Nothing is locked.
 // Each row: [lesson index or level topic id, MCQ indexes, written question indexes]
 const MAP = {
-  html: [["html.document", [1], [2]], ["html.elements", [], []], ["html.display", [], []], ["html.lists-tables", [], []],
-    [3, [5, 6, 7], [1]], [4, [9], [5]], [5, [10, 11], [10]], [6, [12, 13, 14, 15], [3]], [7, [16, 17, 24], [11]], [9, [19, 20], [6, 7, 9]], [10, [22, 23], [8]]],
+  html: [["html.document", [], []], ["html.elements", [], []], ["html.display", [], []], ["html.lists-tables", [], []], ["html.semantic", [], []], ["html.meta", [], []], ["html.a11y", [], []], ["html.data", [], []], ["html.forms", [], []], ["html.validation", [], []], ["html.media", [], []], ["html.html5", [], []], ["html.scripts", [], []], ["html.dom", [], []]],
   css: [[0, [6], [7]], [1, [0, 1, 2, 18], [1]], [2, [3, 4, 5], [0]], [3, [7, 8, 19], [3]], [4, [9, 10], [5]], [5, [11, 12], [2]], [6, [13, 14], [4, 6]], [7, [15, 16, 17], [8]]],
   js: [[0, [0, 1], [0]], [1, [2, 3, 4], [6]], [2, [5, 6], [1]], [3, [7], [7]], [4, [8, 9, 10, 11], [4]], [5, [12, 13, 14], [5]], [6, [15, 17, 18], [3]], [7, [16], [2]], [8, [19, 20], [8]]],
   react: [[0, [0, 1, 14], [8]], [1, [2, 3, 4], [0]], [2, [5, 18], [2]], [3, [6, 7], [9]], [4, [8, 9], [1, 6]], [5, [10, 11, 12, 13, 19], [5, 7]], [6, [15, 16, 17], [3, 4]]],
@@ -39,22 +38,35 @@ function mcqBlock(list) {
   return holder;
 }
 
+const part = (title, ...body) => card(el("h3", { textContent: title }), ...body);
+const code = c => el("pre", { textContent: c });
+
+// Level topics are full lessons; the rest are still short revision notes.
 function notes(t) {
-  const part = (title, ...body) => card(el("h3", { textContent: title }), ...body);
   if (t.lesson) return [part("Revision notes", el("p", { textContent: t.lesson.text }), list(t.lesson.points),
-    el("pre", { textContent: t.lesson.code }), el("p", { className: "tip", textContent: "Interview tip: " + t.lesson.tip }))];
+    code(t.lesson.code), el("p", { className: "tip", textContent: "Interview tip: " + t.lesson.tip }))];
   const x = t.level;
-  return [part("Revision notes", list(x.summary), el("pre", { textContent: x.syntax })), part("Common mistakes", list(x.mistakes))];
+  return [
+    part("Simple explanation", ...x.simple.map(p => el("p", { textContent: p }))),
+    ...(x.subtopics || []).map(([name, points, sample]) => part(name, list(points), code(sample))),
+    part("Why it exists", el("p", { textContent: x.why })),
+    part("Real-world analogy", el("p", { textContent: x.analogy })),
+    part("Syntax", code(x.syntax)),
+    part("Examples", ...x.examples.flatMap(([name, sample, note]) => [el("h3", { textContent: name }), code(sample), el("p", { textContent: note })])),
+    part("Common mistakes", list(x.mistakes)),
+    part("Real interview scenario", el("p", { textContent: x.scenario[0] }),
+      el("details", {}, el("summary", { textContent: "How to answer" }), el("p", { textContent: x.scenario[1] }))),
+    part("Quick revision", list(x.summary))
+  ];
 }
 
-function extras(t) {
+function practice(t) {
   const x = t.level;
-  if (!x) return null;
-  return el("details", { className: "earlier" }, el("summary", { textContent: "More practice: full explanation, output and coding" }),
-    card(x.simple.map(p => el("p", { textContent: p }))),
-    ...x.outputs.map(([q, code, answer]) => card(el("p", { textContent: q }), el("pre", { textContent: code }),
-      el("details", {}, el("summary", { textContent: "Show answer" }), preview(code), el("p", { textContent: answer })))),
-    exerciseCard(`${x.id}.code`, x.exercise));
+  if (!x) return [];
+  return [h2("What will you see?"),
+    ...x.outputs.map(([q, sample, answer]) => card(el("p", { textContent: q }), code(sample),
+      el("details", {}, el("summary", { textContent: "Show answer" }), preview(sample), el("p", { textContent: answer })))),
+    h2("Coding exercise"), exerciseCard(`${x.id}.code`, x.exercise)];
 }
 
 function subject() {
@@ -66,13 +78,14 @@ function subject() {
   if (!t) return [h2(`${s.icon} ${s.name}: pick a topic`), topics.map(x => el("a", { className: "topic", href: url(x.n) },
     el("b", { textContent: `${x.n + 1}. ${x.title}` }),
     el("span", { textContent: `MCQ ${score(x.mcqs)} · Questions ${x.asked.length + Object.values(x.level?.qa || {}).flat().length}` })))];
-  const qa = Object.values(t.level?.qa || {}).flat();
   return [
     el("p", { className: "center" }, el("a", { href: `subject.html?s=${s.id}`, textContent: `← All ${s.name} topics` })),
     h2(t.title), notes(t),
     h2("MCQs"), mcqBlock(t.mcqs),
-    h2("Questions"), qa.map(([q, a]) => answerBox(q, a)), t.asked.map(a => sayCard(a.id, a.item)),
-    extras(t),
+    practice(t),
+    h2("Interview questions (★ asked often)"),
+    Object.entries(t.level?.qa || {}).map(([name, items]) => [el("p", { className: "note center", textContent: name }), items.map(([q, a]) => answerBox(q, a))]),
+    t.asked.map(a => sayCard(a.id, a.item)),
     t.n + 1 < topics.length ? next(`Next: ${topics[t.n + 1].title}`, url(t.n + 1)) : next(`Back to ${s.name}`, `subject.html?s=${s.id}`)
   ];
 }

@@ -7,7 +7,7 @@ const SKILLS = [
   ["js", null, /javascript|\bes6\b|typescript/i], ["react", null, /\breact(\.?js)?\b|next\.?js|redux/i],
   ["backend", null, /node\.?js|\bnode\b|express|back[- ]?end|full[- ]?stack|mongo/i],
   ["sql", null, /\bsql\b|mysql|postgres|data analy|database/i], ["dsa", null, /data structures|algorithms|\bdsa\b|problem[- ]solving/i],
-  ["html", 4, /semantic|\bseo\b/i], ["html", 7, /\bforms?\b|validation/i], ["html", 10, /accessib|wcag|aria\b/i],
+  ["html", 4, /semantic/i], ["html", 5, /\bseo\b/i], ["html", 8, /\bforms?\b/i], ["html", 9, /validation/i], ["html", 6, /accessib|wcag|aria\b/i],
   ["css", 6, /responsive|mobile[- ]first|cross[- ]device/i], ["css", 4, /flexbox/i], ["css", 5, /\bgrid\b/i],
   ["js", 5, /\bdom\b/i], ["js", 6, /\bapis?\b|async|promise/i],
   ["react", 4, /hooks|api integration/i], ["react", 5, /state management|redux|context/i], ["react", 6, /next\.?js|server[- ]side|\bssr\b/i],

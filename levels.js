@@ -2,13 +2,6 @@
 const LEVELS = [];
 const WRONG_NOTES = {};
 
-// Planned levels that are not written yet.
-const PLANNED = {
-  html: [["Meaning and accessibility", ["Semantic HTML", "Meta tags and SEO", "Accessibility and ARIA", "Data attributes"]],
-         ["Forms", ["Forms and input types", "Form validation"]],
-         ["Media and behaviour", ["Images, audio, video, iframe", "HTML5 features", "Async vs defer", "DOM fundamentals"]]]
-};
-
 const levelsFor = id => LEVELS.filter(l => l.subject === id).sort((a, b) => a.level - b.level);
 const movedQuiz = id => new Set(levelsFor(id).flatMap(l => l.topics).flatMap(t => (t.oldQuiz || []).map(i => `${id}-${i}`)));
 const movedWritten = id => new Set(levelsFor(id).flatMap(l => l.topics).flatMap(t => t.oldWritten || []));
@@ -44,24 +37,6 @@ function topicProgress(t) {
   const due = complete && last && Date.now() - last > 3 * 864e5;
   const status = !read && !attempts ? "Not started" : weak ? "Weak" : due ? "Revision due" : complete ? "Complete" : "In progress";
   return { qs, attempted: stats.filter(s => s.a).length, attempts, correct, mastered, goal, read, complete, accuracy, weak, due, status };
-}
-
-function subjectSummary(id) {
-  const topics = levelsFor(id).flatMap(l => l.topics);
-  const planned = (PLANNED[id] || []).reduce((n, [, list]) => n + list.length, 0);
-  const all = topics.map(t => ({ t, p: topicProgress(t) }));
-  const attempts = all.reduce((n, x) => n + x.p.attempts, 0);
-  const correct = all.reduce((n, x) => n + x.p.correct, 0);
-  const done = all.filter(x => x.p.complete).length;
-  const total = topics.length + planned;
-  return {
-    total, done, lessons: all.filter(x => x.p.read).length,
-    attempted: all.reduce((n, x) => n + x.p.attempted, 0),
-    accuracy: attempts ? Math.round(correct / attempts * 100) + "%" : "no answers yet",
-    weak: all.filter(x => x.p.weak).map(x => x.t.title),
-    due: all.filter(x => x.p.due).map(x => x.t.title),
-    mastery: total ? Math.round(done / total * 100) : 0
-  };
 }
 
 const preview = code => {
