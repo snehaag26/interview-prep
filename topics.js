@@ -7,7 +7,18 @@ const MAP = {
   react: [["react.intro", [], []], ["react.vdom", [], []], ["react.jsx", [], []], ["react.components", [], []], ["react.props", [], []], ["react.state", [], []], ["react.events", [], []], ["react.conditional", [], []], ["react.lists", [], []], ["react.forms", [], []], ["react.lifting", [], []], ["react.effect", [], []], ["react.api", [], []], ["react.ref", [], []], ["react.context", [], []], ["react.memo", [], []], ["react.hookrules", [], []], ["react.custom", [], []], ["react.router", [], []], ["react.redux", [], []], ["react.performance", [], []], ["react.errors", [], []], ["react.rendering", [], []], ["react.nextjs", [], []]],
   backend: [["backend.clientserver", [], []], ["backend.node", [], []], ["backend.eventloop", [], []], ["backend.npm", [], []], ["backend.modules", [], []], ["backend.express", [], []], ["backend.routing", [], []], ["backend.middleware", [], []], ["backend.reqres", [], []], ["backend.rest", [], []], ["backend.crud", [], []], ["backend.status", [], []], ["backend.postman", [], []], ["backend.mongodb", [], []], ["backend.mongocrud", [], []], ["backend.indexes", [], []], ["backend.mongoose", [], []], ["backend.auth", [], []], ["backend.hashing", [], []], ["backend.jwt", [], []], ["backend.cookies", [], []], ["backend.security", [], []], ["backend.attacks", [], []], ["backend.mvc", [], []], ["backend.errors", [], []], ["backend.pagination", [], []], ["backend.uploads", [], []], ["backend.deploy", [], []]],
   sql: [["sql.dbms", [], []], ["sql.keys", [], []], ["sql.constraints", [], []], ["sql.commands", [], []], ["sql.select", [], []], ["sql.filters", [], []], ["sql.null", [], []], ["sql.aggregates", [], []], ["sql.groupby", [], []], ["sql.joins", [], []], ["sql.subqueries", [], []], ["sql.union", [], []], ["sql.case", [], []], ["sql.exists", [], []], ["sql.cte", [], []], ["sql.window", [], []], ["sql.ranking", [], []], ["sql.normalization", [], []], ["sql.indexing", [], []], ["sql.transactions", [], []], ["sql.nosql", [], []], ["sql.analysis", [], []]],
-  dsa: [["dsa.complexity", [], []], ["dsa.bigo", [], []], ["dsa.arrays", [], []], ["dsa.strings", [], []], ["dsa.hashmaps", [], []], ["dsa.sets", [], []], ["dsa.searching", [], []], ["dsa.sorting", [], []], ["dsa.twopointers", [], []], ["dsa.window", [], []], ["dsa.prefix", [], []], ["dsa.recursion", [], []], ["dsa.stack", [], []], ["dsa.queue", [], []], ["dsa.linkedlist", [], []], ["dsa.trees", [], []], ["dsa.bst", [], []], ["dsa.traversal", [], []], ["dsa.backtracking", [], []], ["dsa.graphs", [], []], ["dsa.heaps", [], []], ["dsa.dp", [], []]]
+  dsa: [["dsa.complexity", [], []], ["dsa.bigo", [], []], ["dsa.arrays", [], []], ["dsa.strings", [], []], ["dsa.hashmaps", [], []], ["dsa.sets", [], []], ["dsa.searching", [], []], ["dsa.sorting", [], []], ["dsa.twopointers", [], []], ["dsa.window", [], []], ["dsa.prefix", [], []], ["dsa.recursion", [], []], ["dsa.stack", [], []], ["dsa.queue", [], []], ["dsa.linkedlist", [], []], ["dsa.trees", [], []], ["dsa.bst", [], []], ["dsa.traversal", [], []], ["dsa.backtracking", [], []], ["dsa.graphs", [], []], ["dsa.heaps", [], []], ["dsa.dp", [], []]],
+  project: [["project.pitch", [], []], ["project.deep", [], []], ["project.challenge", [], []]],
+  resume: [["resume.structure", [], []], ["resume.bullets", [], []]],
+  hr: [["hr.intro", [], []], ["hr.strengths", [], []], ["hr.behaviour", [], []], ["hr.closing", [], []]],
+  oop: [["oop.classes", [], []], ["oop.encapsulation", [], []], ["oop.inheritance", [], []], ["oop.solid", [], []]],
+  dbms: [["dbms.er", [], []], ["dbms.concurrency", [], []], ["dbms.objects", [], []], ["dbms.recovery", [], []]],
+  os: [["os.process", [], []], ["os.scheduling", [], []], ["os.sync", [], []], ["os.memory", [], []]],
+  networks: [["networks.models", [], []], ["networks.tcpudp", [], []], ["networks.dns", [], []], ["networks.https", [], []]],
+  git: [["git.basics", [], []], ["git.branches", [], []], ["git.github", [], []], ["git.undo", [], []]],
+  debug: [["debug.method", [], []], ["debug.devtools", [], []], ["debug.fullstack", [], []]],
+  testing: [["testing.types", [], []], ["testing.writing", [], []]],
+  deploy: [["deploy.hosting", [], []], ["deploy.cicd", [], []], ["deploy.docker", [], []]]
 };
 
 function topicsOf(s) {
@@ -63,9 +74,9 @@ function notes(t) {
 function practice(t) {
   const x = t.level;
   if (!x) return [];
-  return [h2("What will you see?"),
+  return [h2(/^(project|resume|hr)\./.test(x.id) ? "Quick check" : "What will you see?"),
     ...x.outputs.map(([q, sample, answer]) => card(el("p", { textContent: q }), code(sample),
-      el("details", {}, el("summary", { textContent: "Show answer" }), !/^(react|backend|sql)\./.test(x.id) && hasResult(sample) ? preview(sample) : null, el("p", { textContent: answer })))),
+      el("details", {}, el("summary", { textContent: "Show answer" }), /^(html|css|js|dsa|oop)\./.test(x.id) && hasResult(sample) ? preview(sample) : null, el("p", { textContent: answer })))),
     h2("Coding exercise"), exerciseCard(`${x.id}.code`, x.exercise)];
 }
 

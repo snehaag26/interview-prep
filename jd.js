@@ -6,6 +6,8 @@ const SKILLS = [
   ["html", null, /\bhtml5?\b/i], ["css", null, /\bcss3?\b|tailwind|sass|bootstrap/i],
   ["js", null, /javascript|\bes6\b|typescript/i], ["react", null, /\breact(\.?js)?\b|next\.?js|redux/i],
   ["backend", null, /node\.?js|\bnode\b|express|back[- ]?end|full[- ]?stack|mongo/i],
+  ["git", null, /\bgit(hub)?\b/i], ["testing", null, /testing|jest|vitest/i], ["deploy", null, /deploy|docker|ci\/cd/i],
+  ["oop", null, /\boop\b|object[- ]oriented/i], ["dbms", null, /\bdbms\b/i], ["networks", null, /networking|tcp|dns/i], ["os", null, /operating systems?/i], ["debug", null, /debugg?ing|devtools/i],
   ["sql", null, /\bsql\b|mysql|postgres|data analy|database/i], ["dsa", null, /data structures|algorithms|\bdsa\b|problem[- ]solving/i],
   ["html", 4, /semantic/i], ["html", 5, /\bseo\b/i], ["html", 8, /\bforms?\b/i], ["html", 9, /validation/i], ["html", 6, /accessib|wcag|aria\b/i],
   ["css", 9, /responsive|mobile[- ]first|cross[- ]device/i], ["css", 6, /flexbox/i], ["css", 7, /\bgrid\b/i], ["css", 17, /tailwind/i],
@@ -16,7 +18,7 @@ const SKILLS = [
 ];
 
 // Skills this site has no lessons for.
-const NOT_COVERED = ["Python", "Java", "C++", "Excel", "Power BI", "Tableau", "Pandas", "AWS", "Azure", "Docker", "Kubernetes", "Figma", "Angular", "Vue", "Django", "Flask", "Firebase", "GraphQL", "Machine Learning", "PHP"];
+const NOT_COVERED = ["Python", "Java", "C++", "Excel", "Power BI", "Tableau", "Pandas", "AWS", "Azure", "Kubernetes", "Figma", "Angular", "Vue", "Django", "Flask", "Firebase", "GraphQL", "Machine Learning", "PHP"];
 
 function analyseJD(text) {
   const whole = new Set(), picked = new Map(); // key "subject:topic" -> topic

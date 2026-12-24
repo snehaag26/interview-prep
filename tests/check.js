@@ -1,7 +1,7 @@
 // Content checks. Run with: node tests/check.js
 const fs = require("fs"), path = require("path"), root = path.join(__dirname, "..");
 const read = f => fs.readFileSync(path.join(root, f), "utf8");
-const files = ["data.js", "css.js", "javascript.js", "react.js", "backend.js", "sql.js", "dsa.js"];
+const files = ["data.js", "css.js", "javascript.js", "react.js", "backend.js", "sql.js", "dsa.js", "modules.js"];
 const levels = fs.readdirSync(path.join(root, "content")).map(f => "content/" + f);
 const code = files.map(read).join("\n") + "\nconst LEVELS = [], WRONG_NOTES = {};\n" + levels.map(read).join("\n") + "\nreturn { TOPICS, LEVELS, WRONG_NOTES };";
 const { TOPICS, LEVELS, WRONG_NOTES } = new Function(code)();
