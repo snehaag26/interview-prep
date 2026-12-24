@@ -4,7 +4,7 @@ const MAP = {
   html: [["html.document", [], []], ["html.elements", [], []], ["html.display", [], []], ["html.lists-tables", [], []], ["html.semantic", [], []], ["html.meta", [], []], ["html.a11y", [], []], ["html.data", [], []], ["html.forms", [], []], ["html.validation", [], []], ["html.media", [], []], ["html.html5", [], []], ["html.scripts", [], []], ["html.dom", [], []]],
   css: [["css.selectors", [], []], ["css.cascade", [], []], ["css.box", [], []], ["css.display", [], []], ["css.position", [], []], ["css.stacking", [], []], ["css.flex", [], []], ["css.grid", [], []], ["css.units", [], []], ["css.responsive", [], []], ["css.media", [], []], ["css.typography", [], []], ["css.pseudo", [], []], ["css.transitions", [], []], ["css.transforms", [], []], ["css.variables", [], []], ["css.bem", [], []], ["css.tailwind", [], []]],
   js: [["js.variables", [], []], ["js.types", [], []], ["js.operators", [], []], ["js.loops", [], []], ["js.functions", [], []], ["js.callbacks", [], []], ["js.arrays", [], []], ["js.objects", [], []], ["js.destructuring", [], []], ["js.scope", [], []], ["js.closures", [], []], ["js.context", [], []], ["js.this", [], []], ["js.bind", [], []], ["js.prototypes", [], []], ["js.classes", [], []], ["js.modules", [], []], ["js.copy", [], []], ["js.dom", [], []], ["js.events", [], []], ["js.eventloop", [], []], ["js.promises", [], []], ["js.async", [], []], ["js.errors", [], []], ["js.debounce", [], []], ["js.storage", [], []], ["js.fetch", [], []], ["js.http", [], []], ["js.rest", [], []], ["js.rendering", [], []]],
-  react: [[0, [0, 1, 14], [8]], [1, [2, 3, 4], [0]], [2, [5, 18], [2]], [3, [6, 7], [9]], [4, [8, 9], [1, 6]], [5, [10, 11, 12, 13, 19], [5, 7]], [6, [15, 16, 17], [3, 4]]],
+  react: [["react.intro", [], []], ["react.vdom", [], []], ["react.jsx", [], []], ["react.components", [], []], ["react.props", [], []], ["react.state", [], []], ["react.events", [], []], ["react.conditional", [], []], ["react.lists", [], []], ["react.forms", [], []], ["react.lifting", [], []], ["react.effect", [], []], ["react.api", [], []], ["react.ref", [], []], ["react.context", [], []], ["react.memo", [], []], ["react.hookrules", [], []], ["react.custom", [], []], ["react.router", [], []], ["react.redux", [], []], ["react.performance", [], []], ["react.errors", [], []], ["react.rendering", [], []], ["react.nextjs", [], []]],
   backend: [[0, [0, 1, 2, 3], [0]], [1, [4, 5, 18], [8]], [2, [6, 7], [2]], [3, [8], [1]], [4, [9, 10, 11, 12, 13, 14], [3, 4, 5]], [5, [15, 16, 17], [6]], [6, [19], [7]]],
   sql: [[0, [5, 6, 15, 18], [8]], [1, [1, 2, 17], [9]], [2, [0, 7], [0, 3]], [3, [3, 4], [1]], [4, [12, 13], [2]], [5, [8, 9, 10, 11], [4, 5, 7]], [6, [14, 16, 19], [6]]],
   dsa: [[0, [], [0]], [1, [0, 1, 19], [8]], [2, [2, 13, 15, 18], [1]], [3, [7, 8, 16, 17], [2, 3, 5]], [4, [5, 6, 9, 14], [4, 7]], [5, [3, 4, 10, 11, 12], [6]]]
@@ -65,7 +65,7 @@ function practice(t) {
   if (!x) return [];
   return [h2("What will you see?"),
     ...x.outputs.map(([q, sample, answer]) => card(el("p", { textContent: q }), code(sample),
-      el("details", {}, el("summary", { textContent: "Show answer" }), hasResult(sample) ? preview(sample) : null, el("p", { textContent: answer })))),
+      el("details", {}, el("summary", { textContent: "Show answer" }), !/^(react|backend|sql)\./.test(x.id) && hasResult(sample) ? preview(sample) : null, el("p", { textContent: answer })))),
     h2("Coding exercise"), exerciseCard(`${x.id}.code`, x.exercise)];
 }
 
