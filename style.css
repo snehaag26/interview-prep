@@ -78,3 +78,5 @@ td{padding:5px 6px;border-bottom:1px dashed var(--line);vertical-align:top}
 .pass{color:var(--good)}.fail{color:var(--berry)}
 .earlier{margin-top:30px}
 .earlier>summary{text-align:center;margin-bottom:14px}
+
+.subjects button.subject{font:inherit;cursor:pointer}

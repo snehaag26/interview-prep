@@ -139,6 +139,7 @@ const PAGES = {
   asked: ["asked.html", "Most asked", "Questions that come up again and again.", mostAsked],
   job: ["job.html", "Job description", "Paste a job description and train for it.", jobPage],
   projects: ["projects.html", "Projects", "Paste a GitHub link and practise the questions.", projects],
+  practice: ["practice.html", "Practice", "Flashcards and tests.", practicePage],
   revision: ["revision.html", "Revision", "Redo only the questions you got wrong.", revision],
   mock: ["mock.html", "Mock interview", "A practice interview with a timer.", mock]
 };
