@@ -39,12 +39,23 @@ function topicProgress(t) {
   return { qs, attempted: stats.filter(s => s.a).length, attempts, correct, mastered, goal, read, complete, accuracy, weak, due, status };
 }
 
+// HTML/CSS is shown as a page; plain JavaScript is run and its console output is shown.
+// Both run in a sandbox that cannot reach this site or your saved progress.
 const preview = code => {
   const f = el("iframe", { className: "preview", title: "Result of the code" });
-  f.setAttribute("sandbox", ""); // runs no scripts
-  f.srcdoc = code;
+  const isPage = code.trim().startsWith("<");
+  f.setAttribute("sandbox", isPage ? "" : "allow-scripts");
+  f.srcdoc = isPage ? code : `<pre id="o" style="margin:0;font:14px monospace;white-space:pre-wrap"></pre><script>
+const show = (...a) => o.textContent += a.map(v => typeof v === "string" ? v : v === undefined ? "undefined" : typeof v === "function" ? "function" : String(JSON.stringify(v))).join(" ") + "\\n";
+console.log = console.error = console.warn = show;
+onerror = m => show(m); onunhandledrejection = e => show("Unhandled: " + e.reason);
+<\/script><script>${code.replace(/<\/script/gi, "<\\/script")}<\/script>`;
   return f;
 };
+
+// Some snippets (HTTP routes, module files, comments) are for reading, not running.
+const canRun = code => code.trim().startsWith("<") || !/^\s*(GET|POST|PUT|PATCH|DELETE|import|export)\s|^\s*\/\/ \w+\.js/m.test(code);
+const hasResult = code => code.trim().startsWith("<") || (/console\.log/.test(code) && !code.trim().startsWith("//"));
 
 function exerciseCard(id, x) {
   const code = el("textarea", { rows: 9, value: S.say[id] ?? x.start, spellcheck: false });
@@ -53,7 +64,7 @@ function exerciseCard(id, x) {
   const out = el("div");
   const check = btn("Run and check", () => {
     const doc = new DOMParser().parseFromString(code.value, "text/html");
-    out.replaceChildren(preview(code.value), ...x.checks.map(([sel, label]) => {
+    out.replaceChildren(...(canRun(code.value) ? [preview(code.value)] : []), ...x.checks.map(([sel, label]) => {
       const ok = sel instanceof RegExp ? sel.test(code.value) : !!doc.querySelector(sel);
       return el("div", { className: ok ? "pass" : "fail", textContent: `${ok ? "✓" : "✗"} ${label}` });
     }));

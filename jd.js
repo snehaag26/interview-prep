@@ -9,7 +9,7 @@ const SKILLS = [
   ["sql", null, /\bsql\b|mysql|postgres|data analy|database/i], ["dsa", null, /data structures|algorithms|\bdsa\b|problem[- ]solving/i],
   ["html", 4, /semantic/i], ["html", 5, /\bseo\b/i], ["html", 8, /\bforms?\b/i], ["html", 9, /validation/i], ["html", 6, /accessib|wcag|aria\b/i],
   ["css", 9, /responsive|mobile[- ]first|cross[- ]device/i], ["css", 6, /flexbox/i], ["css", 7, /\bgrid\b/i], ["css", 17, /tailwind/i],
-  ["js", 5, /\bdom\b/i], ["js", 6, /\bapis?\b|async|promise/i],
+  ["js", 18, /\bdom\b/i], ["js", 21, /async|promise/i], ["js", 26, /\bapis?\b/i], ["js", 27, /\bcors\b|https?\b/i],
   ["react", 4, /hooks|api integration/i], ["react", 5, /state management|redux|context/i], ["react", 6, /next\.?js|server[- ]side|\bssr\b/i],
   ["backend", 3, /\brest(ful)?\b/i], ["backend", 4, /auth|jwt|security/i], ["backend", 5, /mongo|mongoose|nosql/i], ["backend", 6, /\bgit\b|deploy|testing|ci\/cd/i],
   ["sql", 3, /\bjoins?\b|relational/i], ["sql", 2, /report|dashboard|aggregat|data analy|insight/i], ["sql", 5, /window function|advanced sql/i]
