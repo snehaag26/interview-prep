@@ -12,7 +12,7 @@ const SKILLS = [
   ["js", 18, /\bdom\b/i], ["js", 21, /async|promise/i], ["js", 26, /\bapis?\b/i], ["js", 27, /\bcors\b|https?\b/i],
   ["react", 11, /hooks/i], ["react", 12, /api integration/i], ["react", 19, /state management|redux/i], ["react", 18, /react router|routing/i], ["react", 23, /next\.?js/i], ["react", 22, /server[- ]side|\bssr\b/i],
   ["backend", 9, /\brest(ful)?\b/i], ["backend", 17, /auth|jwt/i], ["backend", 21, /security/i], ["backend", 13, /mongo|nosql/i], ["backend", 16, /mongoose/i], ["backend", 27, /deploy|ci\/cd/i], ["backend", 5, /express/i],
-  ["sql", 3, /\bjoins?\b|relational/i], ["sql", 2, /report|dashboard|aggregat|data analy|insight/i], ["sql", 5, /window function|advanced sql/i]
+  ["sql", 9, /\bjoins?\b|relational/i], ["sql", 7, /report|dashboard|aggregat/i], ["sql", 8, /report|dashboard/i], ["sql", 21, /data analy|insight/i], ["sql", 15, /window function|advanced sql/i]
 ];
 
 // Skills this site has no lessons for.
