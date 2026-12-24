@@ -54,7 +54,7 @@ function exerciseCard(id, x) {
   const check = btn("Run and check", () => {
     const doc = new DOMParser().parseFromString(code.value, "text/html");
     out.replaceChildren(preview(code.value), ...x.checks.map(([sel, label]) => {
-      const ok = !!doc.querySelector(sel);
+      const ok = sel instanceof RegExp ? sel.test(code.value) : !!doc.querySelector(sel);
       return el("div", { className: ok ? "pass" : "fail", textContent: `${ok ? "✓" : "✗"} ${label}` });
     }));
   }, "main");

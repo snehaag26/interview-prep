@@ -15,7 +15,10 @@ for (const l of LEVELS) for (const t of l.topics) {
   if (t.examples.length < 2) errors.push(t.id + " needs 2 examples");
   for (const [q, o, why, wrong] of t.quiz) { unique(q); if (new Set(o).size !== 4 || !why || wrong?.length !== 3) errors.push("Incomplete MCQ: " + q); }
   for (const i of t.oldQuiz || []) if (WRONG_NOTES[`${l.subject}-${i}`]?.length !== 3) errors.push(`Missing wrong notes for ${l.subject}-${i}`);
-  console.log(t.id, "MCQs:", t.quiz.length + (t.oldQuiz || []).length);
+  // every solution must pass its own checks, and the starter must not
+  const passes = src => t.exercise.checks.every(([s]) => s instanceof RegExp ? s.test(src) : true);
+  if (!passes(t.exercise.solution)) errors.push(t.id + " solution fails its own check");
+  if (t.exercise.checks.every(([s]) => s instanceof RegExp) && passes(t.exercise.start)) errors.push(t.id + " starter already passes");
 }
 const MAP = new Function(read("topics.js").split("function topicsOf")[0] + "return MAP;")();
 for (const s of TOPICS) {

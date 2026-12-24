@@ -2,7 +2,7 @@
 // Each row: [lesson index or level topic id, MCQ indexes, written question indexes]
 const MAP = {
   html: [["html.document", [], []], ["html.elements", [], []], ["html.display", [], []], ["html.lists-tables", [], []], ["html.semantic", [], []], ["html.meta", [], []], ["html.a11y", [], []], ["html.data", [], []], ["html.forms", [], []], ["html.validation", [], []], ["html.media", [], []], ["html.html5", [], []], ["html.scripts", [], []], ["html.dom", [], []]],
-  css: [[0, [6], [7]], [1, [0, 1, 2, 18], [1]], [2, [3, 4, 5], [0]], [3, [7, 8, 19], [3]], [4, [9, 10], [5]], [5, [11, 12], [2]], [6, [13, 14], [4, 6]], [7, [15, 16, 17], [8]]],
+  css: [["css.selectors", [], []], ["css.cascade", [], []], ["css.box", [], []], ["css.display", [], []], ["css.position", [], []], ["css.stacking", [], []], ["css.flex", [], []], ["css.grid", [], []], ["css.units", [], []], ["css.responsive", [], []], ["css.media", [], []], ["css.typography", [], []], ["css.pseudo", [], []], ["css.transitions", [], []], ["css.transforms", [], []], ["css.variables", [], []], ["css.bem", [], []], ["css.tailwind", [], []]],
   js: [[0, [0, 1], [0]], [1, [2, 3, 4], [6]], [2, [5, 6], [1]], [3, [7], [7]], [4, [8, 9, 10, 11], [4]], [5, [12, 13, 14], [5]], [6, [15, 17, 18], [3]], [7, [16], [2]], [8, [19, 20], [8]]],
   react: [[0, [0, 1, 14], [8]], [1, [2, 3, 4], [0]], [2, [5, 18], [2]], [3, [6, 7], [9]], [4, [8, 9], [1, 6]], [5, [10, 11, 12, 13, 19], [5, 7]], [6, [15, 16, 17], [3, 4]]],
   backend: [[0, [0, 1, 2, 3], [0]], [1, [4, 5, 18], [8]], [2, [6, 7], [2]], [3, [8], [1]], [4, [9, 10, 11, 12, 13, 14], [3, 4, 5]], [5, [15, 16, 17], [6]], [6, [19], [7]]],

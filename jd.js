@@ -8,7 +8,7 @@ const SKILLS = [
   ["backend", null, /node\.?js|\bnode\b|express|back[- ]?end|full[- ]?stack|mongo/i],
   ["sql", null, /\bsql\b|mysql|postgres|data analy|database/i], ["dsa", null, /data structures|algorithms|\bdsa\b|problem[- ]solving/i],
   ["html", 4, /semantic/i], ["html", 5, /\bseo\b/i], ["html", 8, /\bforms?\b/i], ["html", 9, /validation/i], ["html", 6, /accessib|wcag|aria\b/i],
-  ["css", 6, /responsive|mobile[- ]first|cross[- ]device/i], ["css", 4, /flexbox/i], ["css", 5, /\bgrid\b/i],
+  ["css", 9, /responsive|mobile[- ]first|cross[- ]device/i], ["css", 6, /flexbox/i], ["css", 7, /\bgrid\b/i], ["css", 17, /tailwind/i],
   ["js", 5, /\bdom\b/i], ["js", 6, /\bapis?\b|async|promise/i],
   ["react", 4, /hooks|api integration/i], ["react", 5, /state management|redux|context/i], ["react", 6, /next\.?js|server[- ]side|\bssr\b/i],
   ["backend", 3, /\brest(ful)?\b/i], ["backend", 4, /auth|jwt|security/i], ["backend", 5, /mongo|mongoose|nosql/i], ["backend", 6, /\bgit\b|deploy|testing|ci\/cd/i],
